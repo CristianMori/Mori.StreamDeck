@@ -1,0 +1,8 @@
+docs/architect/
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+publish/
