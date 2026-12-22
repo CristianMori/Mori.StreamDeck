@@ -1,3 +1,50 @@
 # StreamDeck
 
-Custom C# (.NET 10) controller and real-time WPF GUI for the Elgato Stream Deck Original V2 (`VID 0x0FD9`, `PID 0x006D`), communicating directly over Windows' built-in USB HID driver without installing the official Elgato software.
+Custom C# (`.NET 10`) controller and real-time WPF desktop GUI for the **Elgato Stream Deck Original V2** (`VID 0x0FD9`, `PID 0x006D`, 15 LCD keys in a 5×3 grid), talking directly over Windows' built-in `HidUsb` / `hid.dll` stack with **zero official Elgato software** and **zero third-party USB drivers**.
+
+## Solution Structure
+
+- `StreamDeck.sln` — Visual Studio / `.NET 10` solution
+- `src/StreamDeck.Core` — Pure Win32 HID driver (`setupapi.dll`, `hid.dll`, `kernel32.dll`), V2 protocol framing/parsing, `SkiaSharp` 72×72 tile renderer (upright PNG for GUI + 180°-rotated JPEG for physical LCDs), `DeckController` state machine with hot-plug recovery, and extensible `IKeyAction` hook
+- `src/StreamDeck.App` — Native Windows WPF (`net10.0-windows`) dark-theme desktop controller GUI
+- `tests/StreamDeck.Core.Tests` — xUnit unit test suite covering protocol framing/parsing, tile rendering/rotation, and controller state transitions
+
+## Features
+
+- **Direct Native Win32 HID Transport**: Separate shared write/feature handle and `FILE_FLAG_OVERLAPPED` async read handle (`CancelIoEx` + manual-reset stop event) so blocking input reads never deadlock outgoing LCD image writes or brightness updates, and closing the app shuts down instantaneously.
+- **Hot-Plug Support**: Automatically detects connect/disconnect/reconnect and restores brightness plus all 15 LCD key tiles.
+- **Real-Time 5×3 Hardware Mirror**: Displays all 15 live 72×72 rendered tiles with immediate visual feedback on physical or virtual presses (glowing border, press depth, `PRESSED` badge, live press counter `xN`, and toggle indicator dot).
+- **Bidirectional Interaction**: Holding mouse down/up on any GUI key fires a virtual press/release through the exact same `DeckController` pipeline as physical hardware presses, updating both the GUI and the physical LCD.
+- **Live Key Inspector & Editor**: Inspect selected key state (`PRESSED`/`IDLE`, toggle status, press count, last hold duration in ms) and edit Label, Subtitle, Accent Color (hex or quick swatches), and Toggle Mode with instant hardware sync.
+- **Live Event Log**: Timestamped (`HH:mm:ss.fff`) stream of `HW` and `GUI` press/release events including hold duration on release.
+- **Extensible Actions (`IKeyAction`)**: Attach custom `IKeyAction` implementations (scripts, HTTP requests, macros, Deckhand triggers) to any `KeyConfig`.
+
+## Requirements
+
+- Windows 10 / Windows 11 (x64)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (verified with `10.0.401`)
+- Elgato Stream Deck Original V2 connected via USB (uses Windows' built-in `HidUsb` driver automatically)
+
+## Build & Test
+
+```powershell
+# Build Release solution
+dotnet build StreamDeck.sln -c Release
+
+# Run unit tests
+dotnet test StreamDeck.sln -c Release --no-build
+```
+
+## Run the GUI
+
+After building in Release mode, launch the WPF desktop app directly:
+
+```powershell
+.\src\StreamDeck.App\bin\Release\net10.0-windows\StreamDeck.App.exe
+```
+
+Or via `dotnet run`:
+
+```powershell
+dotnet run --project src\StreamDeck.App\StreamDeck.App.csproj -c Release
+```
