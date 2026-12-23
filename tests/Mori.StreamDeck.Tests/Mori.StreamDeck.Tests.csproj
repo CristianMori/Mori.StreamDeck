@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\StreamDeck.Core\StreamDeck.Core.csproj" />
+    <ProjectReference Include="..\..\src\Mori.StreamDeck\Mori.StreamDeck.csproj" />
   </ItemGroup>
 
 </Project>

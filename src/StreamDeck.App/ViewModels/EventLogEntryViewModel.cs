@@ -1,4 +1,4 @@
-using StreamDeck.Core.Models;
+using Mori.StreamDeck.Models;
 
 namespace StreamDeck.App.ViewModels;
 

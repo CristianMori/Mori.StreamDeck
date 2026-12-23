@@ -1,6 +1,6 @@
-using StreamDeck.Core.Protocol;
+using Mori.StreamDeck.Protocol;
 
-namespace StreamDeck.Core.Hid;
+namespace Mori.StreamDeck.Hid;
 
 public sealed record StreamDeckDeviceInfo(
     string DevicePath,

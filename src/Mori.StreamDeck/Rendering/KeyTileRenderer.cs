@@ -1,8 +1,8 @@
 using SkiaSharp;
-using StreamDeck.Core.Models;
-using StreamDeck.Core.Protocol;
+using Mori.StreamDeck.Models;
+using Mori.StreamDeck.Protocol;
 
-namespace StreamDeck.Core.Rendering;
+namespace Mori.StreamDeck.Rendering;
 
 public interface IKeyTileRenderer
 {
@@ -45,6 +45,54 @@ public sealed class KeyTileRenderer : IKeyTileRenderer
         byte[] hardwareJpeg = EncodeRotated180Jpeg(bitmap, quality: 85);
 
         return new RenderedKeyTile(previewPng, hardwareJpeg);
+    }
+
+    /// <summary>
+    /// Decodes an arbitrary image (PNG, JPEG, BMP, WebP, etc.), center-crops/resizes it to 72×72,
+    /// and encodes it as a 180°-rotated JPEG ready for <see cref="Hid.IStreamDeckDevice.SetKeyImage"/>.
+    /// </summary>
+    public static byte[] EncodeImageToHardwareJpeg(ReadOnlySpan<byte> imageBytes, int quality = 90)
+    {
+        if (imageBytes.IsEmpty)
+        {
+            throw new ArgumentException("Image bytes cannot be empty.", nameof(imageBytes));
+        }
+
+        SKBitmap? decoded;
+        try
+        {
+            decoded = SKBitmap.Decode(imageBytes);
+        }
+        catch (ArgumentNullException)
+        {
+            decoded = null;
+        }
+
+        using (decoded)
+        {
+            if (decoded is null || decoded.Width <= 0 || decoded.Height <= 0)
+            {
+                throw new ArgumentException("Failed to decode image bytes.", nameof(imageBytes));
+            }
+
+            // Center-crop square from source so aspect ratio is preserved without distortion.
+            int cropSize = Math.Min(decoded.Width, decoded.Height);
+            int cropX = (decoded.Width - cropSize) / 2;
+            int cropY = (decoded.Height - cropSize) / 2;
+            var srcRect = new SKRect(cropX, cropY, cropX + cropSize, cropY + cropSize);
+            var dstRect = new SKRect(0, 0, Size, Size);
+
+            using var upright = new SKBitmap(Size, Size, SKColorType.Rgba8888, SKAlphaType.Premul);
+            using (var canvas = new SKCanvas(upright))
+            {
+                canvas.Clear(SKColors.Black);
+                using var image = SKImage.FromBitmap(decoded);
+                using var paint = new SKPaint { IsAntialias = true };
+                canvas.DrawImage(image, srcRect, dstRect, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear), paint);
+            }
+
+            return EncodeRotated180Jpeg(upright, Math.Clamp(quality, 1, 100));
+        }
     }
 
     private static void DrawTile(SKCanvas canvas, KeyConfig config, SKColor accent, bool isPressed, bool isToggled)
@@ -237,12 +285,12 @@ public sealed class KeyTileRenderer : IKeyTileRenderer
         string display = text;
         if (font.MeasureText(display) > maxWidth && display.Length > 2)
         {
-            while (display.Length > 2 && font.MeasureText(display + "…") > maxWidth)
+            while (display.Length > 2 && font.MeasureText(display + "â€¦") > maxWidth)
             {
                 display = display[..^1];
             }
 
-            display += "…";
+            display += "â€¦";
         }
 
         canvas.DrawText(display, centerX, baselineY, SKTextAlign.Center, font, paint);
@@ -261,7 +309,7 @@ public sealed class KeyTileRenderer : IKeyTileRenderer
         using (var canvas = new SKCanvas(rotated))
         {
             canvas.Clear(SKColors.Black);
-            // Physical Stream Deck Original V2 LCD requires 180° rotation (flipped horizontally & vertically).
+            // Physical Stream Deck Original V2 LCD requires 180Â° rotation (flipped horizontally & vertically).
             canvas.Translate(Size, Size);
             canvas.RotateDegrees(180);
             canvas.DrawBitmap(uprightBitmap, 0, 0);

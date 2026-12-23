@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace StreamDeck.Core.Protocol;
+namespace Mori.StreamDeck.Protocol;
 
 /// <summary>
 /// Pure protocol framing and parsing for the Elgato Stream Deck Original V2
@@ -164,7 +164,7 @@ public static class StreamDeckV2Protocol
     }
 
     /// <summary>
-    /// Splits a 72x72 180°-rotated JPEG payload into 1024-byte HID Output Report packets for the given key index (0..14).
+    /// Splits a 72x72 180Â°-rotated JPEG payload into 1024-byte HID Output Report packets for the given key index (0..14).
     /// </summary>
     public static IReadOnlyList<byte[]> BuildKeyImagePackets(int keyIndex, ReadOnlySpan<byte> jpegBytes)
     {

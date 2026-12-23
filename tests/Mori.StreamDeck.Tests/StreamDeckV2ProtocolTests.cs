@@ -1,8 +1,8 @@
 using System.Text;
-using StreamDeck.Core.Protocol;
+using Mori.StreamDeck.Protocol;
 using Xunit;
 
-namespace StreamDeck.Core.Tests;
+namespace Mori.StreamDeck.Tests;
 
 public sealed class StreamDeckV2ProtocolTests
 {

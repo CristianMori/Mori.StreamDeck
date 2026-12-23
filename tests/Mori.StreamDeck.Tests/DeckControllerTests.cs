@@ -1,13 +1,13 @@
 using System.Collections.Concurrent;
-using StreamDeck.Core.Actions;
-using StreamDeck.Core.Controller;
-using StreamDeck.Core.Hid;
-using StreamDeck.Core.Models;
-using StreamDeck.Core.Protocol;
-using StreamDeck.Core.Rendering;
+using Mori.StreamDeck.Actions;
+using Mori.StreamDeck.Controller;
+using Mori.StreamDeck.Hid;
+using Mori.StreamDeck.Models;
+using Mori.StreamDeck.Protocol;
+using Mori.StreamDeck.Rendering;
 using Xunit;
 
-namespace StreamDeck.Core.Tests;
+namespace Mori.StreamDeck.Tests;
 
 public sealed class DeckControllerTests
 {

@@ -1,7 +1,7 @@
 using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using StreamDeck.Core.Models;
+using Mori.StreamDeck.Models;
 
 namespace StreamDeck.App.ViewModels;
 
@@ -132,7 +132,7 @@ public sealed class KeyTileViewModel : ObservableObject
 
     public string LastHoldDurationText => LastHoldDuration.HasValue
         ? $"{Math.Round(LastHoldDuration.Value.TotalMilliseconds):0} ms"
-        : "—";
+        : "â€”";
 
     public ImageSource? TileImage
     {

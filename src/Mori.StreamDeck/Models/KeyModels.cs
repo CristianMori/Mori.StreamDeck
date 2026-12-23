@@ -1,6 +1,6 @@
-using StreamDeck.Core.Actions;
+using Mori.StreamDeck.Actions;
 
-namespace StreamDeck.Core.Models;
+namespace Mori.StreamDeck.Models;
 
 public enum KeyInputSource
 {

@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
-using StreamDeck.Core.Protocol;
+using Mori.StreamDeck.Protocol;
 
-namespace StreamDeck.Core.Hid;
+namespace Mori.StreamDeck.Hid;
 
 /// <summary>
 /// Direct Win32 HID connection to an Elgato Stream Deck Original V2.

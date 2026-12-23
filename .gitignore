@@ -8,3 +8,4 @@ TestResults/
 publish/
 .nuget/
 .tmp/
+artifacts/

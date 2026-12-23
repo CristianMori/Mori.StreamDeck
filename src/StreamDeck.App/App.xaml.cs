@@ -1,9 +1,8 @@
 using System.Windows;
+using Mori.StreamDeck;
+using Mori.StreamDeck.Controller;
+using Mori.StreamDeck.Models;
 using StreamDeck.App.ViewModels;
-using StreamDeck.Core.Controller;
-using StreamDeck.Core.Hid;
-using StreamDeck.Core.Models;
-using StreamDeck.Core.Rendering;
 
 namespace StreamDeck.App;
 
@@ -16,9 +15,7 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        var discovery = new HidDeviceEnumerator();
-        var renderer = new KeyTileRenderer();
-        _controller = new DeckController(discovery, renderer, DefaultDeckProfile.CreateDefaultKeys());
+        _controller = StreamDeckClient.CreateController(DefaultDeckProfile.CreateDefaultKeys());
         _viewModel = new MainViewModel(_controller, Dispatcher);
 
         var window = new MainWindow(_viewModel);

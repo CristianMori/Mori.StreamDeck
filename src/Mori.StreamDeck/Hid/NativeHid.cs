@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace StreamDeck.Core.Hid;
+namespace Mori.StreamDeck.Hid;
 
 /// <summary>
 /// Pure Win32 P/Invoke bindings for Windows built-in HID stack (hid.dll, setupapi.dll, kernel32.dll).

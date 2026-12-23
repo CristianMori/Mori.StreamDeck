@@ -1,4 +1,4 @@
-namespace StreamDeck.Core.Models;
+namespace Mori.StreamDeck.Models;
 
 /// <summary>
 /// Builds the default 15-key startup profile with distinct labels, harmonious accent colors,

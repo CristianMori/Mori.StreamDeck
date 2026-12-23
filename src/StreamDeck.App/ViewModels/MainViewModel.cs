@@ -1,10 +1,10 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using System.Windows.Threading;
-using StreamDeck.Core.Controller;
-using StreamDeck.Core.Hid;
-using StreamDeck.Core.Models;
-using StreamDeck.Core.Protocol;
+using Mori.StreamDeck.Controller;
+using Mori.StreamDeck.Hid;
+using Mori.StreamDeck.Models;
+using Mori.StreamDeck.Protocol;
 
 namespace StreamDeck.App.ViewModels;
 
@@ -19,8 +19,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
     private bool _isConnected;
     private string _modelName = StreamDeckV2Protocol.ModelName;
-    private string _firmwareVersion = "—";
-    private string _serialNumber = "—";
+    private string _firmwareVersion = "â€”";
+    private string _serialNumber = "â€”";
     private int _brightness;
     private bool _suppressEditorPush;
     private bool _suppressBrightnessPush;
@@ -261,8 +261,8 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         else
         {
             ModelName = StreamDeckV2Protocol.ModelName;
-            FirmwareVersion = "—";
-            SerialNumber = "—";
+            FirmwareVersion = "â€”";
+            SerialNumber = "â€”";
         }
     }
 

@@ -1,11 +1,11 @@
 using System.Collections.Concurrent;
-using StreamDeck.Core.Actions;
-using StreamDeck.Core.Hid;
-using StreamDeck.Core.Models;
-using StreamDeck.Core.Protocol;
-using StreamDeck.Core.Rendering;
+using Mori.StreamDeck.Actions;
+using Mori.StreamDeck.Hid;
+using Mori.StreamDeck.Models;
+using Mori.StreamDeck.Protocol;
+using Mori.StreamDeck.Rendering;
 
-namespace StreamDeck.Core.Controller;
+namespace Mori.StreamDeck.Controller;
 
 public sealed class ConnectionChangedEventArgs : EventArgs
 {
@@ -20,7 +20,7 @@ public sealed class ConnectionChangedEventArgs : EventArgs
 }
 
 /// <summary>
-/// Central state machine & hardware coordinator for the 15-key Stream Deck Original V2.
+/// Central state machine &amp; hardware coordinator for the 15-key Stream Deck Original V2.
 /// Unifies physical HID inputs and virtual GUI inputs through one pipeline, handles hot-plug
 /// connect/disconnect recovery, coalesces hardware LCD writes off the UI thread, and invokes IKeyAction hooks.
 /// </summary>

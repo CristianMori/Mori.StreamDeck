@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+
+    <PackageId>Mori.StreamDeck</PackageId>
+    <AssemblyName>Mori.StreamDeck</AssemblyName>
+    <RootNamespace>Mori.StreamDeck</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Mori</Authors>
+    <Description>Standalone .NET 10 library for controlling the Elgato Stream Deck Original V2 over native Windows HID without official Elgato software.</Description>
+    <PackageTags>streamdeck;elgato;hid;hardware;windows</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mori.StreamDeck.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="3.119.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,10 +1,10 @@
 using SkiaSharp;
-using StreamDeck.Core.Models;
-using StreamDeck.Core.Protocol;
-using StreamDeck.Core.Rendering;
+using Mori.StreamDeck.Models;
+using Mori.StreamDeck.Protocol;
+using Mori.StreamDeck.Rendering;
 using Xunit;
 
-namespace StreamDeck.Core.Tests;
+namespace Mori.StreamDeck.Tests;
 
 public sealed class KeyTileRendererTests
 {
@@ -104,6 +104,46 @@ public sealed class KeyTileRendererTests
             Assert.NotEmpty(tile.PreviewPngBytes);
             Assert.NotEmpty(tile.HardwareJpegBytes);
         });
+    }
+
+    [Fact]
+    public void EncodeImageToHardwareJpeg_CenterCropsResizesAndRotates180()
+    {
+        // Create a 160x80 PNG where top half is bright red and bottom half is bright blue.
+        using var src = new SKBitmap(160, 80, SKColorType.Rgba8888, SKAlphaType.Premul);
+        using (var canvas = new SKCanvas(src))
+        {
+            canvas.Clear(SKColors.Blue);
+            using var redPaint = new SKPaint { Color = SKColors.Red };
+            canvas.DrawRect(new SKRect(0, 0, 160, 40), redPaint);
+        }
+
+        using SKImage img = SKImage.FromBitmap(src);
+        using SKData pngData = img.Encode(SKEncodedImageFormat.Png, 100);
+
+        byte[] hardwareJpeg = KeyTileRenderer.EncodeImageToHardwareJpeg(pngData.AsSpan());
+
+        Assert.NotEmpty(hardwareJpeg);
+        Assert.Equal(0xFF, hardwareJpeg[0]);
+        Assert.Equal(0xD8, hardwareJpeg[1]);
+
+        using SKBitmap decoded = SKBitmap.Decode(hardwareJpeg);
+        Assert.Equal(StreamDeckV2Protocol.KeyImageWidth, decoded.Width);
+        Assert.Equal(StreamDeckV2Protocol.KeyImageHeight, decoded.Height);
+
+        // Upright top was red, bottom was blue. After 180-degree rotation, top must be blue and bottom must be red.
+        SKColor top = decoded.GetPixel(36, 10);
+        SKColor bottom = decoded.GetPixel(36, 61);
+
+        Assert.True(top.Blue > 180 && top.Red < 60, $"Expected blue at top after 180° rotation, got {top}");
+        Assert.True(bottom.Red > 180 && bottom.Blue < 60, $"Expected red at bottom after 180° rotation, got {bottom}");
+    }
+
+    [Fact]
+    public void EncodeImageToHardwareJpeg_ThrowsOnEmptyOrInvalidBytes()
+    {
+        Assert.Throws<ArgumentException>(() => KeyTileRenderer.EncodeImageToHardwareJpeg(ReadOnlySpan<byte>.Empty));
+        Assert.Throws<ArgumentException>(() => KeyTileRenderer.EncodeImageToHardwareJpeg(new byte[] { 1, 2, 3, 4 }));
     }
 
     private static double ComputeMeanLuminance(byte[] pngBytes)

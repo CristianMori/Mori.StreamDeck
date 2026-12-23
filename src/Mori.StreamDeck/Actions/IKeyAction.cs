@@ -1,6 +1,6 @@
-using StreamDeck.Core.Models;
+using Mori.StreamDeck.Models;
 
-namespace StreamDeck.Core.Actions;
+namespace Mori.StreamDeck.Actions;
 
 public sealed record KeyActionContext(
     int KeyIndex,

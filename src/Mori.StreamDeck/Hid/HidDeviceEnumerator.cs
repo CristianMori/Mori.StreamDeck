@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using StreamDeck.Core.Protocol;
+using Mori.StreamDeck.Protocol;
 
-namespace StreamDeck.Core.Hid;
+namespace Mori.StreamDeck.Hid;
 
 /// <summary>
 /// Discovers connected Elgato Stream Deck Original V2 HID interfaces via SetupAPI and hid.dll.
