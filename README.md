@@ -17,7 +17,7 @@ Custom C# (`.NET 10`) controller and real-time WPF desktop GUI for the **Elgato 
 - **Bidirectional Interaction**: Holding mouse down/up on any GUI key fires a virtual press/release through the exact same `DeckController` pipeline as physical hardware presses, updating both the GUI and the physical LCD.
 - **Live Key Inspector & Editor**: Inspect selected key state (`PRESSED`/`IDLE`, toggle status, press count, last hold duration in ms) and edit Label, Subtitle, Accent Color (hex or quick swatches), and Toggle Mode with instant hardware sync.
 - **Live Event Log**: Timestamped (`HH:mm:ss.fff`) stream of `HW` and `GUI` press/release events including hold duration on release.
-- **Extensible Actions (`IKeyAction`)**: Attach custom `IKeyAction` implementations (scripts, HTTP requests, macros, Deckhand triggers) to any `KeyConfig`.
+- **Extensible Actions (`IKeyAction`)**: Attach custom `IKeyAction` implementations (scripts, HTTP requests, macros, custom handlers) to any `KeyConfig`.
 
 ## Requirements
 
@@ -110,3 +110,7 @@ Or via `dotnet run`:
 ```powershell
 dotnet run --project src\StreamDeck.App\StreamDeck.App.csproj -c Release
 ```
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).

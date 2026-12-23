@@ -12,6 +12,7 @@
     <RootNamespace>Mori.StreamDeck</RootNamespace>
     <Version>1.0.0</Version>
     <Authors>Mori</Authors>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <Description>Standalone .NET 10 library for controlling the Elgato Stream Deck Original V2 over native Windows HID without official Elgato software.</Description>
     <PackageTags>streamdeck;elgato;hid;hardware;windows</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>

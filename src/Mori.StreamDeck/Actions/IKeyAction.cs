@@ -14,7 +14,7 @@ public sealed record KeyActionContext(
 
 /// <summary>
 /// Extensible hook executed when a Stream Deck key is pressed or released.
-/// Future actions (scripts, HTTP webhooks, macros, Deckhand triggers) implement this interface.
+/// Future actions (scripts, HTTP webhooks, macros, custom handlers) implement this interface.
 /// </summary>
 public interface IKeyAction
 {
